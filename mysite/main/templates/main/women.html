@@ -1,0 +1,72 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<style>
+.page-header {
+    background: linear-gradient(120deg, #d61a83, #ff57b5);
+    padding: 35px;
+    border-radius: 14px;
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.section-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    border-left: 5px solid #d61a83;
+}
+.section-card h3 {
+    color: #d61a83;
+}
+ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+strong { color:#d61a83; }
+.btn-back {
+    background:#d61a83;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    text-decoration:none;
+}
+.btn-back:hover { background:#b2136d; }
+</style>
+
+<div class="page-header">
+    <h2>Women Empowerment Program</h2>
+    <p>Helping women gain skills, income, and independence.</p>
+</div>
+
+<div class="section-card">
+    <h3>💪 Program Overview</h3>
+    <p>
+        We empower women with skills, training, resources, and confidence 
+        to build independent livelihoods and support their families.
+    </p>
+</div>
+
+<div class="section-card">
+    <h3>🧵 Training Areas</h3>
+    <ul>
+        <li>Stitching & tailoring</li>
+        <li>Handicrafts & embroidery</li>
+        <li>Micro-business setup support</li>
+        <li>Financial literacy workshops</li>
+        <li>Self-help group guidance</li>
+    </ul>
+</div>
+
+<div class="section-card">
+    <h3>🌟 Impact</h3>
+    <p>
+        More than <strong>60+ women</strong> trained every year, many now financially independent.
+    </p>
+</div>
+
+<p><a class="btn-back" href="{% url 'main:projects' %}">← Back to Projects</a></p>
+
+{% endblock %}

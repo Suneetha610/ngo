@@ -1,0 +1,220 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<style>
+
+/* ===== Global Text Styling ===== */
+.muted {
+    color: #666;
+}
+
+/* ===== Banner ===== */
+.project-banner {
+    padding: 35px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #1a73e8, #57b5ff);
+    color: white;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.project-banner h3 {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* ===== Stats ===== */
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.impact-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    border-bottom: 4px solid #1a73e8;
+}
+
+.impact-card h2 {
+    color: #1a73e8;
+    margin-bottom: 5px;
+}
+
+/* ===== Program Cards ===== */
+.project-grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    position: relative;
+    top: 0;
+    transition: 0.3s ease;
+    border-left: 5px solid #1a73e8;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    top: -5px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.project-card h3 {
+    color: #1a73e8;
+    margin-bottom: 8px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    background: #1a73e8;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #0c5ac6;
+}
+
+/* ===== Other Initiatives ===== */
+.additional-grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.additional-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border-bottom: 3px solid #1a73e8;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.25s;
+}
+
+.additional-card:hover {
+    transform: translateY(-4px);
+}
+
+.additional-card h4 {
+    color: #1a73e8;
+    margin-bottom: 6px;
+}
+
+</style>
+
+
+
+<h2>Our Projects & Programs</h2>
+
+<p class="muted">
+    Relief Mission Foundation runs impactful grassroots programs to uplift communities,
+    empower families, and create sustainable long-term development.
+</p>
+
+
+<!-- ======== BEAUTIFUL COLORED BANNER ======== -->
+<div class="project-banner">
+    <h3>“Together, we build stronger, healthier, happier communities.”</h3>
+</div>
+
+
+<!-- ======== KEY IMPACT STATS ======== -->
+<div class="impact-grid">
+    <div class="impact-card">
+        <h2>120+</h2>
+        <p>Students Supported</p>
+    </div>
+
+    <div class="impact-card">
+        <h2>40,000+</h2>
+        <p>Meals Served</p>
+    </div>
+
+    <div class="impact-card">
+        <h2>60+</h2>
+        <p>Women Skilled</p>
+    </div>
+
+    <div class="impact-card">
+        <h2>30+</h2>
+        <p>Health Camps</p>
+    </div>
+</div>
+
+
+<!-- ======== MAIN PROGRAMS ======== -->
+<h3 style="margin-top:35px">Our Major Programs</h3>
+
+<div class="project-grid">
+
+    <div class="project-card">
+        <h3>Education Support Program</h3>
+        <p>We provide after-school tutoring, notebooks, uniforms, and scholarships to children who need support to continue their education.</p>
+
+        <!-- 🔗 Redirects correctly -->
+        <a class="btn" href="{% url 'main:education' %}">Learn More</a>
+    </div>
+
+    <div class="project-card">
+        <h3>Community Kitchens</h3>
+        <p>Serving daily nutritious meals to underprivileged families, senior citizens, and disaster-hit communities.</p>
+
+        <!-- 🔗 Redirects correctly -->
+        <a class="btn" href="{% url 'main:kitchen' %}">Learn More</a>
+    </div>
+
+    <div class="project-card">
+        <h3>Women Empowerment</h3>
+        <p>Training women in stitching, crafts, micro-entrepreneurship, and financial literacy to create independent livelihoods.</p>
+
+        <!-- 🔗 Redirects correctly -->
+        <a class="btn" href="{% url 'main:women' %}">Learn More</a>
+    </div>
+
+</div>
+
+
+<!-- ======== OTHER INITIATIVES ======== -->
+<h3 style="margin-top:40px">Other Initiatives</h3>
+
+<div class="additional-grid">
+
+    <div class="additional-card">
+        <h4>Disaster Relief</h4>
+        <p>Providing emergency kits, blankets, food packs and support during floods, fires, and natural disasters.</p>
+    </div>
+
+    <div class="additional-card">
+        <h4>Free Health Camps</h4>
+        <p>Organizing free medical consultations, health screenings, and medicine distribution to underserved families.</p>
+    </div>
+
+    <div class="additional-card">
+        <h4>Environment Care</h4>
+        <p>Tree plantation drives, water-saving campaigns, and school awareness programs to promote sustainability.</p>
+    </div>
+
+</div>
+
+{% endblock %}

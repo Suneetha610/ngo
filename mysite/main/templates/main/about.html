@@ -1,0 +1,243 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<style>
+/* ===== GLOBAL ===== */
+.section-title {
+    font-size: 26px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.muted {
+    font-size: 16px;
+    opacity: 0.8;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-box {
+    background: linear-gradient(135deg, #3a7bd5, #00d2ff);
+    padding: 35px;
+    border-radius: 14px;
+    color: white;
+    text-align: center;
+    margin-bottom: 25px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.hero-box h2 {
+    font-size: 32px;
+}
+
+.hero-box p {
+    font-size: 17px;
+    margin-top: 8px;
+    opacity: 0.95;
+}
+
+/* ===== CARD STYLING ===== */
+.flex-cards {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.info-card {
+    flex: 1;
+    min-width: 260px;
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.18);
+}
+
+.info-card h3 {
+    margin-bottom: 10px;
+}
+
+/* ===== HISTORY SECTION ===== */
+.history-box {
+    padding: 22px;
+    border-left: 5px solid #3a7bd5;
+    background: #f7faff;
+    border-radius: 10px;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+/* ===== VALUES LIST ===== */
+.values-list {
+    list-style: none;
+    padding: 0;
+}
+
+.values-list li {
+    background: #eef7ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    border-left: 5px solid #3a7bd5;
+}
+
+/* ===== IMPACT SECTION ===== */
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.impact-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    transition: 0.3s;
+}
+
+.impact-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ===== TEAM SECTION ===== */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.team-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+    color: #3a7bd5;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+
+<!-- ================= HERO ================ -->
+<div class="hero-box">
+    <h2>About Relief Mission Foundation</h2>
+    <p>Empowering communities • Saving lives • Creating sustainable futures</p>
+</div>
+
+<!-- ================= INTRO TEXT ================ -->
+<p class="muted">
+    Relief Mission Foundation is a humanitarian organization dedicated to delivering fast disaster relief
+    and building long-term community resilience. Our work spans emergency aid, education, women empowerment,
+    healthcare, and rural development.
+</p>
+
+<!-- ================= MISSION + VISION ================ -->
+<div class="flex-cards">
+
+    <div class="info-card">
+        <h3>Our Mission</h3>
+        <p>To provide immediate relief during crises and enable long-term rehabilitation through sustainable
+           community programs.</p>
+    </div>
+
+    <div class="info-card">
+        <h3>Our Vision</h3>
+        <p>A world where every individual has access to safety, education, and dignity — even during the
+           most challenging times.</p>
+    </div>
+
+</div>
+
+<!-- ================= HISTORY ================ -->
+<div class="section">
+    <h3 class="section-title">Our History</h3>
+    <div class="history-box">
+        Founded in 2016, Relief Mission Foundation began as a small volunteer team responding to floods
+        and fire accidents. Over the years, it expanded into healthcare, education, women empowerment,
+        and long-term rehabilitation programs — impacting thousands across multiple districts.
+    </div>
+</div>
+
+<!-- ================= VALUES ================ -->
+<div class="section" style="margin-top:25px">
+    <h3 class="section-title">Our Core Values</h3>
+    <ul class="values-list">
+        <li>✨ Transparency & Accountability</li>
+        <li>✨ Community-First Approach</li>
+        <li>✨ Long-Term Sustainable Impact</li>
+        <li>✨ Respect, Integrity & Compassion</li>
+        <li>✨ Youth Empowerment & Inclusivity</li>
+    </ul>
+</div>
+
+<!-- ================= IMPACT ================ -->
+<div class="impact-section" style="margin-top:35px">
+    <h3 class="section-title">Our Impact So Far</h3>
+    <div class="impact-grid">
+        <div class="impact-card">
+            <h1>25,000+</h1>
+            <p>People helped in emergencies</p>
+        </div>
+        <div class="impact-card">
+            <h1>120+</h1>
+            <p>Education sponsorships</p>
+        </div>
+        <div class="impact-card">
+            <h1>40+</h1>
+            <p>Medical camps organised</p>
+        </div>
+        <div class="impact-card">
+            <h1>3500+</h1>
+            <p>Active volunteers</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= TEAM ================ -->
+<div class="section" style="margin-top:35px">
+    <h3 class="section-title">Leadership Team</h3>
+
+    <div class="team-grid">
+
+        <div class="team-card">
+            <div class="team-icon">👤</div>
+            <h4>Founder & Director</h4>
+            <p>Leads disaster response initiatives and oversees all community development programs.</p>
+        </div>
+
+        <div class="team-card">
+            <div class="team-icon">👥</div>
+            <h4>Program Manager</h4>
+            <p>Coordinates relief distribution, manages volunteers, and supervises education programs.</p>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

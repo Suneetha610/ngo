@@ -1,0 +1,146 @@
+{% extends 'main/base.html' %}
+{% block content %}
+
+<style>
+/* ===================== CONTACT PAGE STYLING ===================== */
+
+/* Page Title */
+.contact-title {
+    text-align: center;
+    font-size: 32px;
+    color: #023e8a;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* Subtext */
+.contact-subtext {
+    text-align: center;
+    color: #6b7280;
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+/* Contact Form Card */
+.contact-card {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* Labels */
+.contact-label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    color: #023e8a;
+}
+
+/* Inputs */
+.contact-input, .contact-textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cdd3dd;
+    margin-bottom: 15px;
+    font-size: 15px;
+    background: #f8fbff;
+    transition: 0.2s;
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+    border-color: #0077b6;
+    outline: none;
+    box-shadow: 0 0 4px rgba(0,119,182,0.4);
+}
+
+.contact-textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* Submit Button */
+.contact-btn {
+    background: linear-gradient(135deg, #0077b6, #0096c7);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    transition: 0.25s;
+}
+
+.contact-btn:hover {
+    background: #005f8c;
+    transform: translateY(-2px);
+}
+
+/* Success Message */
+.success-box {
+    background: #e8fff1;
+    padding: 14px;
+    border-left: 5px solid #16a34a;
+    border-radius: 10px;
+    color: #155724;
+    font-weight: 600;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(10px); }
+    to   { opacity:1; transform: translateY(0); }
+}
+</style>
+
+
+<!-- ===================== TITLE ===================== -->
+<h2 class="contact-title">Contact Us</h2>
+<p class="contact-subtext">Have questions, want to support our mission, or join as a volunteer? Write to us below—we respond quickly!</p>
+
+<div class="contact-card">
+
+    {% if messages %}
+        {% for m in messages %}
+            <div class="success-box">
+                ✅ {{ m }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <label class="contact-label">Your Name *</label>
+        <input type="text" name="name" placeholder="Enter your full name" required class="contact-input">
+
+        <label class="contact-label">Email *</label>
+        <input type="email" name="email" placeholder="example@gmail.com" required class="contact-input">
+
+        <label class="contact-label">Phone</label>
+        <input type="text" name="phone" placeholder="+91 98765 43210" class="contact-input">
+
+        <label class="contact-label">Subject *</label>
+        <input type="text" name="subject" placeholder="Reason for contacting" required class="contact-input">
+
+        <label class="contact-label">Message *</label>
+        <textarea name="message" placeholder="Write your message..." required class="contact-textarea"></textarea>
+
+        <button type="submit" class="contact-btn">Send Message</button>
+    </form>
+
+</div>
+
+{% endblock %}
